@@ -2,6 +2,7 @@ services:
   postgis:
     image: postgis/postgis:16-3.4
     container_name: istanbul_water_postgis
+    restart: unless-stopped
     environment:
       POSTGRES_DB: istanbul_water_traces
       POSTGRES_USER: gis
@@ -14,3 +15,5 @@ services:
 
 volumes:
   postgres_data:
+    external: true
+    name: istanbul-water-traces_postgres_data
