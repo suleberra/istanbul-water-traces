@@ -1,7 +1,6 @@
--- 02_create_istanbul_roads.sql
+-- 02_create_view_istanbul_roads.sql
 -- Purpose: Create a view of roads that are in the boundaries of Istanbul.
 -- This script creates a view of all the roads in Istanbul by using the administrative boundary polygon from osm.
-
 
 -- Create a view for temporary insteption of the streets that are withing the administrative boundary of Istanbul
 CREATE VIEW istanbul_roads AS
