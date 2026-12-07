@@ -1,0 +1,18 @@
+--create the table istanbul_roads_classified_snapshot
+CREATE TABLE istanbul_roads_classified_snapshot AS
+	SELECT 
+		id,
+		street_name,
+		highway,
+		way,
+		classification,
+		review_note
+	FROM public.istanbul_roads_classified;
+
+--use id as the snapshots primary key
+ALTER TABLE istanbul_roads_classified_snapshot
+ADD PRIMARY KEY(id);
+
+--create index on way
+CREATE INDEX istanbul_roads_classified_snapshot_way_gix
+ON istanbul_roads_classified_snapshot USING GIST(way);
